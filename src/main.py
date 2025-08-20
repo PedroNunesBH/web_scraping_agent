@@ -1,11 +1,10 @@
-from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.prebuilt import create_react_agent
 
-load_dotenv()
+from core.settings import settings
 
-model = ChatOpenAI(model="gpt-4o-mini")
+model = ChatOpenAI(model=settings.MODEL, api_key=settings.OPENAI_API_KEY)
 memory = MemorySaver()
 
 config = {"configurable": {"thread_id": "1"}}
